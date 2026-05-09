@@ -3,10 +3,11 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
-
+const {swaggerUi, swaggerSpec} = require('./docs/swagger');
+const app = express();
 const errorMiddleware = require('./middlewares/error.middlewares');
 
-const app = express();
+
 
 app.use(helmet());
 app.use(cors({ origin: "*", credentials: true }));
@@ -21,6 +22,7 @@ app.get('/health', (req, res) => {
     res.json({success : true, message: 'API is running' });
 });
 
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(errorMiddleware); 
 
 module.exports = app;
