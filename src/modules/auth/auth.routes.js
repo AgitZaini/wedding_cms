@@ -1,6 +1,8 @@
 const express = require("express");
 const controller = require("./auth.controller");
 const router = express.Router()
+const validate = require("../../middlewares/validate.middleware");
+const { loginSchema } = require("./auth.validation");
 
 /**
  * @swagger
@@ -29,7 +31,7 @@ const router = express.Router()
  *         description: Login success
  */
 
-router.post("/login", controller.login);
+router.post("/login", validate(loginSchema), controller.login);
 router.post("/refresh", controller.refresh);
 router.post("/logout", controller.logout);
 

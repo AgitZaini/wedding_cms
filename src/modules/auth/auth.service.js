@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 
 exports.login = async (email, password) => {
     const user = await authRepo.findByEmail(email);
-
+    console.log("User found:", user);
     if(!user) {
         throw {
             status: 401,
@@ -14,7 +14,7 @@ exports.login = async (email, password) => {
     }
 
     const match = await bcrypt.compare(password, user.password);
-
+    console.log("Password match:", match);
     if(!match) {
         throw { status: 401, message: "Invalid credentials"};
     }
